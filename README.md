@@ -32,32 +32,16 @@ El proyecto está planteado como una **landing page informativa** (no como plata
 - Gestión de inventario o pedidos.
 - Base de datos para administrar productos.
 
-## Estructura de navegación prevista
-
-- Inicio
-- Nosotros
-- Menú
-  - Dulce
-  - Salado
-  - Bebidas
-- Eventos
-  - Platos gourmet
-  - Bocaditos
-  - Servicios especiales
-- Galería
-- Contacto
-
 ## Stack tecnológico
 
-El frontend se desarrolla en `DulcesyDelicias/` con:
+La aplicación se desarrolla en `DulcesyDelicias/` con:
 
-- **React** + **TypeScript** (interfaz y tipado)
-- **Vite** (entorno de desarrollo y build)
-- **Tailwind CSS** (estilos)
-- **pnpm** (gestión de dependencias y scripts)
-- **Git / GitHub** (control de versiones)
-
-> Nota: la navegación multipágina está contemplada en la documentación técnica del proyecto (React Router). Antes de implementar rutas, se debe verificar las dependencias instaladas en `DulcesyDelicias/package.json`.
+- **Astro**: framework principal para la estructura del sitio y el enrutamiento por archivos.
+- **TypeScript**: tipado estático para configuración y código del proyecto.
+- **Tailwind CSS 4**: estilos mediante utilidades (integrado con Vite desde la configuración de Astro).
+- **React (integración opcional)**: disponible para componentes interactivos futuros cuando sean necesarios.
+- **pnpm**: gestión de dependencias y scripts.
+- **Git / GitHub**: control de versiones.
 
 ## Estructura del repositorio
 
@@ -73,15 +57,17 @@ El frontend se desarrolla en `DulcesyDelicias/` con:
 │   ├── agents/               # Agentes de trabajo (UI, frontend, revisión)
 │   ├── commands/             # Comandos de apoyo
 │   └── skills/               # Skills de flujo de trabajo y diseño/desarrollo
-└── DulcesyDelicias/          # Aplicación frontend (React + Vite)
+└── DulcesyDelicias/          # Aplicación web (Astro)
     ├── src/
-    │   ├── app/              # Configuración global, rutas/layouts/estilos
-    │   ├── components/       # Componentes reutilizables
-    │   ├── features/         # Módulos por sección (home, about, menu, etc.)
-    │   ├── assets/           # Recursos estáticos
-    │   └── main.tsx          # Punto de entrada
+    │   ├── app/              # Layouts, componentes globales y configuración
+    │   ├── assets/           # Imágenes, iconos y tipografías
+    │   ├── components/       # Componentes reutilizables (ui/shared)
+    │   ├── features/         # Módulos por sección (home, catalog, events)
+    │   ├── pages/            # Rutas de Astro
+    │   └── styles/           # Estilos globales
+    ├── astro.config.mjs
     ├── package.json
-    └── vite.config.ts
+    └── tsconfig.json
 ```
 
 ## Documentación de referencia
@@ -113,7 +99,7 @@ El flujo esperado es: analizar la historia de usuario → diseñar/proponer inte
 
 ## Desarrollo local
 
-Desde la carpeta del frontend:
+Desde la carpeta de la aplicación:
 
 ```bash
 cd DulcesyDelicias
@@ -123,8 +109,8 @@ pnpm dev
 
 ### Scripts disponibles (`DulcesyDelicias/package.json`)
 
-- `pnpm dev`: inicia el servidor de desarrollo.
-- `pnpm build`: compila TypeScript y genera el build de producción.
+- `pnpm dev`: inicia el servidor de desarrollo de Astro.
+- `pnpm build`: genera el build de producción.
 - `pnpm lint`: ejecuta el linting con Oxlint.
 - `pnpm preview`: previsualiza el build de producción.
 

@@ -189,3 +189,18 @@ sketch
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/react,node,visualstudiocode,linux
+# Astro
+.astro
+# Build output
+dist/
+
+# Environment variables
+.env.*
+!.env.example
+
+# Package manager
+.pnpm-store/
+
+# Temporary files
+*.tmp
+*.temp

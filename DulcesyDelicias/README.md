@@ -1,32 +1,61 @@
-# React + TypeScript + Vite
+# Dulces y Delicias (aplicación web)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web del proyecto **Dulces y Delicias**, construida con **Astro** como framework principal. Esta base contiene la estructura modular inicial y las rutas principales para continuar la implementación de las historias de usuario.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Astro** (framework principal)
+- **TypeScript**
+- **Tailwind CSS 4** (integrado mediante plugin de Vite en `astro.config.mjs`)
+- **React** (integración opcional para componentes interactivos futuros)
+- **pnpm** (gestión de dependencias y scripts)
 
-## React Compiler
+## Estructura de carpetas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+├── app/
+│   ├── layouts/        # Layout principal (estructura HTML base)
+│   ├── components/     # Componentes globales de la app (Navbar, Footer)
+│   └── config/         # Configuración del sitio (nombre, descripción, navegación)
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+├── components/
+│   ├── ui/             # Componentes UI reutilizables
+│   └── shared/         # Componentes compartidos
+├── features/
+│   ├── home/           # Página/feature de inicio
+│   ├── catalog/        # Página/feature de catálogo
+│   └── events/         # Página/feature de eventos
+├── pages/              # Rutas de Astro (enrutamiento)
+│   ├── index.astro
+│   ├── catalogo.astro
+│   └── eventos.astro
+└── styles/
+    └── global.css      # Estilos globales e importación de Tailwind
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Convención de rutas
+- `src/pages/` contiene únicamente el enrutamiento.
+- Cada ruta importa su página desde `src/features/` y la renderiza dentro del layout principal.
+
+## Comandos disponibles
+
+```bash
+pnpm install
+pnpm dev
+pnpm build
+pnpm preview
+```
+
+- `pnpm install`: instala las dependencias.
+- `pnpm dev`: inicia el servidor de desarrollo.
+- `pnpm build`: genera el build de producción.
+- `pnpm preview`: sirve localmente el build generado.
+
+## Notas
+
+- El idioma base del sitio está configurado en español (`es`) desde la configuración del layout/sitio.
+- La integración de React está disponible para futuros componentes interactivos; las páginas actuales están implementadas con componentes Astro.
