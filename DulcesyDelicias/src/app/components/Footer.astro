@@ -1,9 +1,65 @@
 ---
+import facebookIcon from "../../assets/icons/facebook-white.png";
+import instagramIcon from "../../assets/icons/instagram-white.png";
+import tiktokIcon from "../../assets/icons/tiktok-white.png";
 import { site } from "../config/site";
 
 const year = new Date().getFullYear();
+// Sin perfiles confirmados no se publican enlaces ficticios ni iconos con href="#".
+const social = [
+  { name: "Facebook", icon: facebookIcon, href: "" },
+  { name: "Instagram", icon: instagramIcon, href: "" },
+  { name: "TikTok", icon: tiktokIcon, href: "" },
+].filter((item) => item.href);
 ---
 
-<footer>
-  <p>&copy; {year} {site.name}. Todos los derechos reservados.</p>
+<footer class="bg-rojo-vino pt-section pb-section-lg text-on-rojo-vino">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-xl md:grid-cols-2">
+    <div class="flex flex-col gap-gutter-md">
+      <span class="font-headline text-headline-md">{site.name}</span>
+      <p class="font-body text-body-sm text-pretty text-on-rojo-vino/85">
+        Pastelería, cafetería y catering artesanal hecho cada día con ingredientes frescos.
+      </p>
+    </div>
+
+    {
+      social.length > 0 && (
+        <div class="flex flex-col gap-gutter-md md:items-end">
+          <h2 class="font-label text-label-md uppercase tracking-wider text-rosa-suave">
+            Redes sociales
+          </h2>
+          <div class="flex items-center gap-gutter-md">
+            {social.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.name}
+                class="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-on-rojo-vino/30 bg-on-rojo-vino/10 transition-colors duration-state-change hover:bg-rosa-intenso/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-rojo-vino motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-110 motion-safe:transition-all"
+              >
+                <img
+                  src={item.icon.src}
+                  alt=""
+                  width={item.icon.width}
+                  height={item.icon.height}
+                  class="h-5 w-5 object-contain motion-safe:transition-transform motion-safe:duration-state-change motion-safe:group-hover:scale-110"
+                />
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <div
+    class="mx-auto mt-gutter-xl flex max-w-7xl flex-col items-center justify-between gap-gutter-md border-t border-on-rojo-vino/20 px-gutter-xl pt-gutter-lg sm:flex-row"
+  >
+    <span class="font-body text-body-sm text-on-rojo-vino/80">
+      © {year} {site.name}. Todos los derechos reservados.
+    </span>
+    <span class="font-body text-body-sm text-on-rojo-vino/80">
+      Contacto de prueba: {site.contact.whatsappDisplay}
+    </span>
+  </div>
 </footer>

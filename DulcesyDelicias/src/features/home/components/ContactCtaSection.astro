@@ -1,0 +1,76 @@
+---
+import Badge from "../../../components/ui/Badge.astro";
+import Icon from "../../../components/ui/Icon.astro";
+import WhatsAppLink from "../../../components/shared/WhatsAppLink.astro";
+import { site } from "../../../app/config/site";
+---
+
+<section id="contacto" class="scroll-mt-20 bg-surface pb-section">
+  <div class="mx-auto flex max-w-7xl flex-col gap-gutter-lg px-gutter-xl">
+    <div class="flex flex-col items-center justify-between gap-gutter-xl rounded-xl bg-rosa-suave/40 px-gutter-xl py-section-sm lg:flex-row">
+      <div class="flex flex-col items-start gap-gutter-sm text-left">
+        <Badge variant="celeste" icon="bolt">Atención directa y rápida</Badge>
+        <h2 class="font-display text-display-md-mobile text-balance text-rojo-vino md:text-display-md">
+          ¿Tienes una consulta o un evento en mente?
+        </h2>
+        <p class="max-w-prose font-body text-body-lg text-pretty text-rojo-vino">
+          Escríbenos por WhatsApp para conocer nuestra oferta o solicitar una cotización.
+        </p>
+      </div>
+
+      <WhatsAppLink
+        message="Hola Dulces y Delicias, tengo una consulta sobre sus productos o eventos"
+        class="shrink-0"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
+      <div
+        data-reveal
+        style="--reveal-delay: 0ms"
+        class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant/40 bg-surface p-gutter-lg shadow-sm"
+      >
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-warm text-rojo-vino">
+          <Icon name="phone" />
+        </span>
+        <h3 class="font-title text-title-md text-rojo-vino">Teléfono</h3>
+        <p class="font-body text-body-md text-on-surface-variant">
+          {site.contact.whatsappDisplay}
+        </p>
+        <p class="font-body text-body-sm text-on-surface-variant">WhatsApp y llamadas (dato de prueba)</p>
+      </div>
+
+      <div
+        data-reveal
+        style="--reveal-delay: 80ms"
+        class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant/40 bg-surface p-gutter-lg shadow-sm"
+      >
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-warm text-rojo-vino">
+          <Icon name="clock" />
+        </span>
+        <h3 class="font-title text-title-md text-rojo-vino">Horarios de atención</h3>
+        {
+          site.contact.hours.map((line) => (
+            <p class="font-body text-body-md text-on-surface-variant">{line}</p>
+          ))
+        }
+        <p class="font-body text-body-sm text-on-surface-variant">Datos de prueba</p>
+      </div>
+
+      <div
+        data-reveal
+        style="--reveal-delay: 160ms"
+        class="flex flex-col gap-gutter-sm rounded-xl border border-outline-variant/40 bg-surface p-gutter-lg shadow-sm"
+      >
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-warm text-rojo-vino">
+          <Icon name="location" />
+        </span>
+        <h3 class="font-title text-title-md text-rojo-vino">Tienda física</h3>
+        <p class="font-body text-body-md text-on-surface-variant">
+          {site.contact.address}
+        </p>
+        <p class="font-body text-body-sm text-on-surface-variant">Dirección de prueba</p>
+      </div>
+    </div>
+  </div>
+</section>

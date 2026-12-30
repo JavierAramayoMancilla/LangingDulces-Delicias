@@ -1,0 +1,44 @@
+---
+import SectionHeader from "../../../components/shared/SectionHeader.astro";
+import ProductCard from "../../../components/shared/ProductCard.astro";
+import type { ShowcaseData } from "../homeContent";
+
+interface Props {
+  data: ShowcaseData;
+}
+
+const { data } = Astro.props;
+---
+
+<section
+  id={data.id}
+  class={`scroll-mt-20 py-section ${data.background === "rosa" ? "bg-rosa-suave/20" : "bg-surface"}`}
+>
+  <div class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-xl">
+    <SectionHeader
+      eyebrow={data.eyebrow}
+      title={data.title}
+      description={data.description}
+      badge={data.badge}
+      badgeIcon={data.badge ? "bolt" : undefined}
+      moreHref={data.moreHref}
+    />
+
+    <div class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
+      {
+        data.cards.map((card, index) => (
+          <div data-reveal style={`--reveal-delay: ${index * 80}ms`} class="h-full">
+            <ProductCard
+              image={card.image}
+              title={card.title}
+              description={card.description}
+              alt={card.alt}
+              aspect={data.cardAspect ?? "wide"}
+              surface={data.cardSurface ?? "surface"}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

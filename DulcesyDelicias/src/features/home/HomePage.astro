@@ -1,11 +1,14 @@
 ---
-import { site } from "../../app/config/site";
+import HeroSection from "./components/HeroSection.astro";
+import IntroSection from "./components/IntroSection.astro";
+import ShowcaseSection from "./components/ShowcaseSection.astro";
+import ContactCtaSection from "./components/ContactCtaSection.astro";
+import { showcases } from "./homeContent";
 ---
 
-<section>
-  <p>Bienvenidos</p>
-  <h1>{site.name}</h1>
-  <p>
-    Repostería, cafetería y servicios gastronómicos para eventos.
-  </p>
-</section>
+<HeroSection />
+<IntroSection />
+<div id="ofertas">
+  {showcases.map((data) => <ShowcaseSection data={data} />)}
+</div>
+<ContactCtaSection />
