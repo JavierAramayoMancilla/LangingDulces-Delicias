@@ -106,6 +106,7 @@ Antes de realizar cambios, consultar los siguientes documentos cuando sean relev
 
 - `docs/technical-stack.md`: tecnologías y convenciones técnicas.
 - `docs/design-guidelines.md`: identidad visual y criterios de diseño.
+- `docs/design/`: diseños de referencia de Stitch y su documentación estructural.
 - `docs/user-stories/`: requisitos funcionales y criterios de aceptación.
 
 ## 8. Diseño y experiencia de usuario
@@ -124,58 +125,66 @@ El frontend debe seguir una arquitectura modular basada en la separación de res
 
 La aplicación se encuentra dentro de `DulcesyDelicias/`.
 
-La estructura principal de `src/` será:
+La aplicación se construye con **Astro** y la estructura principal de `src/` es:
 
 ```text
 src/
 ├── app/
-│   ├── layouts/
-│   ├── routes/
-│   └── styles/
+│   ├── layouts/       MainLayout.astro
+│   ├── components/    Navbar.astro, Footer.astro
+│   └── config/        site.ts
 ├── components/
-│   ├── ui/
-│   ├── navigation/
-│   └── sections/
+│   ├── ui/            Icon.astro, Badge.astro, Button.astro
+│   └── shared/        WhatsAppLink.astro, ProductCard.astro, SectionHeader.astro
 ├── features/
-│   ├── home/
-│   ├── about/
-│   ├── menu/
-│   ├── events/
-│   ├── gallery/
-│   └── contact/
-├── assets/
-└── main.tsx
+│   ├── home/          HomePage.astro, homeContent.ts, components/
+│   ├── drinks/        DrinksPage.astro
+│   ├── bakery/        BakeryPage.astro
+│   └── events/        EventsPage.astro
+├── pages/             index.astro, bebidas.astro, pasteleria.astro, eventos.astro
+├── assets/            images, icons, fonts
+└── styles/            global.css
 ```
+
+### Rutas actuales
+
+| Ruta | Feature |
+|---|---|
+| `/` | `features/home/HomePage.astro` |
+| `/bebidas` | `features/drinks/DrinksPage.astro` |
+| `/pasteleria` | `features/bakery/BakeryPage.astro` |
+| `/eventos` | `features/events/EventsPage.astro` |
+
+La navegación principal de la landing utiliza anclas con ruta absoluta (`/#inicio`, `/#nosotros`, `/#pasteleria`, `/#bebidas`, `/#eventos`, `/#contacto`) para dirigir a las secciones correspondientes y reflejar la sección en la URL. Las páginas independientes `/bebidas`, `/pasteleria` y `/eventos` permanecen disponibles para accesos "Ver más".
 
 ### Responsabilidades
 
 **app/**
-- Configuración general de la aplicación.
-- Definición y configuración de rutas.
-- Layouts compartidos.
-- Estilos globales y configuración visual global.
+- Configuración general del sitio (`site.ts`: nombre, descripción, navegación y contacto de prueba).
+- Layout compartido (`MainLayout.astro`).
+- Navegación y pie de página compartidos (`Navbar.astro`, `Footer.astro`).
+- `WhatsAppLink` se coloca una sola vez de forma flotante en `MainLayout.astro`.
 
 **components/**
 - Componentes reutilizables en diferentes secciones.
-- Elementos de interfaz como botones, tarjetas, badges y otros elementos visuales.
-- Componentes de navegación compartidos.
-- Secciones visuales que realmente sean reutilizables.
+- Elementos de interfaz (`Icon`, `Badge`, `Button`) y componentes compartidos (`WhatsAppLink`, `ProductCard`, `SectionHeader`).
+- No contienen páginas completas ni lógica exclusiva de una feature.
 
 **features/**
 - Páginas correspondientes a las funcionalidades del negocio.
-- Componentes exclusivos de cada sección.
+- Componentes exclusivos de cada sección (por ejemplo, `features/home/components/`).
 - Lógica y elementos específicos de cada funcionalidad.
 
 Cada feature debe mantener sus responsabilidades dentro de su propio módulo.
 
+**pages/**
+- Enrutamiento de Astro: cada archivo importa el layout y la página de la feature correspondiente.
+
 **assets/**
 - Imágenes.
 - Iconos.
-- Ilustraciones.
+- Tipografías.
 - Recursos estáticos.
-
-**main.tsx**
-- Punto de entrada de la aplicación React.
 
 ### Reglas de arquitectura
 
@@ -192,7 +201,7 @@ Cada feature debe mantener sus responsabilidades dentro de su propio módulo.
 - Utilizar Impeccable como herramienta de apoyo para el diseño y la evaluación visual.
 - Seguir obligatoriamente `docs/design-guidelines.md`.
 - Utilizar exclusivamente la paleta cromática oficial definida en dicho documento, salvo que exista una modificación explícita.
-- Centralizar los colores y estilos globales en `app/styles/`.
+- Centralizar los colores y estilos globales en `src/styles/global.css` (tokens en `@theme` de Tailwind CSS 4).
 - Evitar interfaces genéricas y patrones visuales sin justificación.
 - Priorizar la presentación visual de los productos.
 - Mantener consistencia entre todas las páginas.

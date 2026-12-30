@@ -1,0 +1,56 @@
+---
+import Badge from "../../../components/ui/Badge.astro";
+import Button from "../../../components/ui/Button.astro";
+import WhatsAppLink from "../../../components/shared/WhatsAppLink.astro";
+import Icon from "../../../components/ui/Icon.astro";
+import { hero } from "../homeContent";
+---
+
+<section id="inicio" class="scroll-mt-20 overflow-hidden bg-surface">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-xl pb-section pt-section-sm lg:grid-cols-12">
+    <div class="flex flex-col items-start gap-gutter-lg lg:col-span-6">
+      <Badge variant="celeste" icon="sun">{hero.eyebrow}</Badge>
+
+      <h1 class="font-display text-display-lg-mobile text-balance text-rojo-vino md:text-display-lg">
+        {hero.titleStart} <span class="italic">{hero.titleEmphasis}</span>
+      </h1>
+
+      <p class="max-w-prose font-body text-body-lg text-pretty text-on-surface-variant">
+        {hero.description}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+        <WhatsAppLink message="Hola Dulces y Delicias, quiero hacer una consulta" />
+        <Button href="#ofertas" variant="secondary" icon="arrow-down" iconPosition="end">
+          Explorar la oferta
+        </Button>
+      </div>
+    </div>
+
+    <div class="relative lg:col-span-6">
+      <div class="relative rounded-xl bg-rosa-suave/30 p-gutter-md">
+        <div class="aspect-[4/3] overflow-hidden rounded-xl bg-surface-warm shadow-md">
+          <img
+            src={hero.image.src}
+            alt={hero.imageAlt}
+            width={hero.image.width}
+            height={hero.image.height}
+            class="h-full w-full object-cover transition-transform duration-image-hover hover:scale-105"
+          />
+        </div>
+
+        <div class="animate-float-gentle absolute -bottom-4 -left-4 flex items-center gap-gutter-md rounded-xl border border-outline-variant/50 bg-surface px-gutter-lg py-gutter-md shadow-md">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-rosa-suave text-on-rosa-suave">
+            <Icon name="cafe" />
+          </span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-rojo-vino">{hero.highlightTitle}</span>
+            <span class="font-body text-body-sm text-on-surface-variant">
+              {hero.highlightCaption}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

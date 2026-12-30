@@ -62,9 +62,9 @@ La aplicación se desarrolla en `DulcesyDelicias/` con:
     │   ├── app/              # Layouts, componentes globales y configuración
     │   ├── assets/           # Imágenes, iconos y tipografías
     │   ├── components/       # Componentes reutilizables (ui/shared)
-    │   ├── features/         # Módulos por sección (home, catalog, events)
-    │   ├── pages/            # Rutas de Astro
-    │   └── styles/           # Estilos globales
+    │   ├── features/         # Módulos por sección (home, drinks, bakery, events)
+    │   ├── pages/            # Rutas de Astro (/, /bebidas, /pasteleria, /eventos)
+    │   └── styles/           # global.css (tokens y Tailwind CSS 4)
     ├── astro.config.mjs
     ├── package.json
     └── tsconfig.json

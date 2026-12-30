@@ -48,14 +48,15 @@ DulcesyDelicias/
 │   │   ├── icons/
 │   │   └── fonts/
 │   ├── components/       # Componentes reutilizables de interfaz
-│   │   ├── ui/
-│   │   └── shared/
+│   │   ├── ui/           # Icon, Badge, Button
+│   │   └── shared/       # WhatsAppLink, ProductCard, SectionHeader
 │   ├── features/         # Páginas/funcionalidades por dominio
-│   │   ├── home/
-│   │   ├── catalog/
-│   │   └── events/
+│   │   ├── home/         # HomePage.astro, homeContent.ts, components/
+│   │   ├── drinks/       # DrinksPage.astro
+│   │   ├── bakery/       # BakeryPage.astro
+│   │   └── events/       # EventsPage.astro
 │   ├── pages/            # Enrutamiento de Astro (archivos de ruta)
-│   └── styles/           # Estilos globales y variables CSS
+│   └── styles/           # global.css: tokens y Tailwind CSS 4
 ├── astro.config.mjs
 ├── package.json
 ├── pnpm-lock.yaml
@@ -66,10 +67,10 @@ DulcesyDelicias/
 
 - `app/`: composición global de la aplicación (layouts, navegación, footer y configuración).
 - `assets/`: imágenes, iconos y tipografías.
-- `components/`: componentes reutilizables de interfaz, independientes de una funcionalidad concreta.
-- `features/`: implementación de páginas y funcionalidad específica por sección.
+- `components/`: componentes reutilizables de interfaz, independientes de una funcionalidad concreta (`ui/` y `shared/`).
+- `features/`: implementación de páginas y funcionalidad específica por sección; los componentes exclusivos de una feature viven en `features/<nombre>/components/`.
 - `pages/`: definición de rutas de Astro; cada archivo debe delegar en la página/feature correspondiente.
-- `styles/`: estilos globales (incluye la importación de Tailwind CSS 4) y variables CSS.
+- `styles/`: `global.css` con los tokens de diseño (`@theme`) y Tailwind CSS 4.
 
 ### Reglas de arquitectura
 
@@ -84,11 +85,12 @@ DulcesyDelicias/
 
 Astro gestiona el enrutamiento mediante archivos en `src/pages/`.
 
-Rutas base previstas:
+Rutas actuales:
 
 ```text
 /
-├── /catalogo
+├── /bebidas
+├── /pasteleria
 └── /eventos
 ```
 
@@ -113,7 +115,7 @@ Las rutas adicionales se definirán cuando los requisitos o historias de usuario
 ### Tailwind CSS
 
 - Utilizar clases de utilidad para la estilización.
-- Centralizar estilos globales y variables en `src/styles/`.
+- Centralizar estilos globales y tokens en `src/styles/global.css`.
 - Evitar estilos duplicados.
 - Extraer patrones reutilizados cuando sea conveniente.
 

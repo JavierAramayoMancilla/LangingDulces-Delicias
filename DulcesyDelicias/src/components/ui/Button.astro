@@ -1,0 +1,39 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  icon?: IconName;
+  iconPosition?: "start" | "end";
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  icon,
+  iconPosition = "start",
+  external = false,
+  class: className = "",
+} = Astro.props;
+
+const variants = {
+  primary:
+    "bg-rojo-frambuesa text-on-rojo-frambuesa shadow-sm hover:bg-rojo-vino",
+  secondary:
+    "border border-rojo-vino bg-surface text-rojo-vino hover:bg-surface-warm",
+};
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  class={`inline-flex items-center justify-center gap-gutter-sm rounded-full px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-out hover:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rojo-vino active:scale-95 ${variants[variant]} ${className}`}
+>
+  {icon && iconPosition === "start" && <Icon name={icon} />}
+  <slot />
+  {icon && iconPosition === "end" && <Icon name={icon} />}
+</a>

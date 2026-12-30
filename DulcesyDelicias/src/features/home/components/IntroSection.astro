@@ -1,0 +1,69 @@
+---
+import Badge from "../../../components/ui/Badge.astro";
+import { intro } from "../homeContent";
+---
+
+<section id="nosotros" class="scroll-mt-20 bg-surface-warm py-section">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-xl lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <div class="aspect-[4/3] overflow-hidden rounded-xl bg-surface shadow-md">
+        <img
+          src={intro.image.src}
+          alt={intro.imageAlt}
+          width={intro.image.width}
+          height={intro.image.height}
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-image-hover hover:scale-105"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start gap-gutter-lg lg:col-span-6 lg:pl-gutter-lg">
+      <Badge variant="rosa">{intro.eyebrow}</Badge>
+
+      <h2 class="font-headline text-display-md-mobile text-rojo-vino text-balance md:text-display-md">
+        {intro.title}
+      </h2>
+
+      {
+        intro.paragraphs.map((paragraph, index) => (
+          <p
+            class={`max-w-prose font-body text-pretty text-on-surface-variant ${
+              index === 0 ? "text-body-lg" : "text-body-md"
+            }`}
+          >
+            {paragraph}
+          </p>
+        ))
+      }
+
+      <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+        {
+          intro.traits.map((trait) => (
+            <Badge variant={trait.variant} icon={trait.icon} static class="py-gutter-sm">
+              {trait.label}
+            </Badge>
+          ))
+        }
+      </div>
+
+      <div class="grid w-full grid-cols-1 gap-gutter-md pt-gutter-sm sm:grid-cols-3">
+        {
+          intro.lines.map((line, index) => (
+            <a
+              href={line.href}
+              data-reveal
+              style={`--reveal-delay: ${index * 80}ms`}
+              class="flex flex-col gap-gutter-xs rounded-lg border border-outline-variant/50 bg-surface p-gutter-md transition-colors duration-state-change hover:border-rosa-intenso focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rojo-vino"
+            >
+              <span class="font-title text-title-md text-rojo-vino">{line.title}</span>
+              <span class="font-body text-body-sm text-on-surface-variant">
+                {line.description}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

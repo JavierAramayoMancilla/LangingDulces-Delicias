@@ -23,18 +23,20 @@ src/
 │   ├── icons/
 │   └── fonts/
 ├── components/
-│   ├── ui/             # Componentes UI reutilizables
-│   └── shared/         # Componentes compartidos
+│   ├── ui/             # Icon, Badge, Button
+│   └── shared/         # WhatsAppLink, ProductCard, SectionHeader
 ├── features/
-│   ├── home/           # Página/feature de inicio
-│   ├── catalog/        # Página/feature de catálogo
-│   └── events/         # Página/feature de eventos
+│   ├── home/           # HomePage.astro, homeContent.ts y components/
+│   ├── drinks/         # DrinksPage.astro
+│   ├── bakery/         # BakeryPage.astro
+│   └── events/         # EventsPage.astro
 ├── pages/              # Rutas de Astro (enrutamiento)
 │   ├── index.astro
-│   ├── catalogo.astro
+│   ├── bebidas.astro
+│   ├── pasteleria.astro
 │   └── eventos.astro
 └── styles/
-    └── global.css      # Estilos globales e importación de Tailwind
+    └── global.css      # Tokens de diseño y Tailwind CSS 4
 ```
 
 ### Convención de rutas

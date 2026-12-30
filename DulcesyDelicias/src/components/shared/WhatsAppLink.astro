@@ -1,0 +1,49 @@
+---
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import whatsappIcon from "../../assets/icons/whatsapp-white.png";
+import { site, whatsappLink } from "../../app/config/site";
+
+interface Props {
+  message?: string;
+  label?: string;
+  variant?: "primary" | "secondary";
+  floating?: boolean;
+  class?: string;
+}
+
+const {
+  message = "Hola Dulces y Delicias, tengo una consulta",
+  label = "Consultar por WhatsApp",
+  variant = "primary",
+  floating = false,
+  class: className = "",
+} = Astro.props;
+
+const href = whatsappLink(message);
+---
+
+{
+  floating ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} (${site.contact.whatsappLabel})`}
+      class={`group fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-gutter-lg z-40 inline-flex min-h-14 items-center justify-center gap-gutter-sm rounded-full bg-rojo-frambuesa px-gutter-lg font-label text-label-lg text-on-rojo-frambuesa shadow-md transition-colors duration-state-change hover:bg-rojo-vino focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rojo-vino motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105 motion-safe:hover:shadow-lg motion-safe:transition-all ${className}`}
+    >
+      <img
+        src={whatsappIcon.src}
+        alt=""
+        width={whatsappIcon.width}
+        height={whatsappIcon.height}
+        class="h-7 w-7 shrink-0 object-contain motion-safe:transition-transform motion-safe:duration-state-change motion-safe:group-hover:scale-110"
+      />
+      <span>WhatsApp</span>
+    </a>
+  ) : (
+    <Button href={href} variant={variant} icon="chat" external class={className}>
+      {label}
+    </Button>
+  )
+}

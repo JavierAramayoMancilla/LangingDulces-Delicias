@@ -1,0 +1,30 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  variant?: "celeste" | "rosa" | "neutro";
+  icon?: IconName;
+  static?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "celeste",
+  icon,
+  static: isStatic = false,
+  class: className = "",
+} = Astro.props;
+
+const variants = {
+  celeste: "bg-celeste-pastel text-on-celeste-pastel",
+  rosa: "bg-rosa-suave/50 text-on-rosa-suave",
+  neutro: "bg-surface text-rojo-vino",
+};
+---
+
+<span
+  class={`inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs font-label text-label-md ${isStatic ? "cursor-default" : ""} ${variants[variant]} ${className}`}
+>
+  {icon && <Icon name={icon} size="text-body-md" />}
+  <slot />
+</span>

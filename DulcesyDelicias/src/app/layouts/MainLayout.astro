@@ -2,6 +2,7 @@
 import "../../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import WhatsAppLink from "../../components/shared/WhatsAppLink.astro";
 import { site } from "../config/site";
 
 interface Props {
@@ -14,19 +15,64 @@ const pageTitle = title === site.name ? site.name : `${title} | ${site.name}`;
 ---
 
 <!doctype html>
-<html lang={site.language}>
+<html lang={site.language} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lato:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      if (
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window
+      ) {
+        document.documentElement.classList.add("reveal-enabled");
+      }
+    </script>
     <title>{pageTitle}</title>
   </head>
-  <body>
+  <body class="bg-surface text-on-surface font-body antialiased">
     <Navbar />
-    <main>
+    <main class="flex-1">
       <slot />
     </main>
     <Footer />
+    <WhatsAppLink floating message="Hola Dulces y Delicias, tengo una consulta" />
+    <script is:inline>
+      (function () {
+        var mobileNav = document.querySelector("[data-mobile-nav]");
+        if (mobileNav) {
+          mobileNav.querySelectorAll("nav a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              mobileNav.removeAttribute("open");
+            });
+          });
+        }
+
+        if (!document.documentElement.classList.contains("reveal-enabled")) return;
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+        );
+
+        document.querySelectorAll("[data-reveal]").forEach(function (target) {
+          observer.observe(target);
+        });
+      })();
+    </script>
   </body>
 </html>
