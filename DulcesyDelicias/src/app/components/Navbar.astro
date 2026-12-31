@@ -2,10 +2,23 @@
 import Icon from "../../components/ui/Icon.astro";
 import { site } from "../config/site";
 
+interface Props {
+  currentPage?: string;
+}
+
+const { currentPage } = Astro.props;
 const currentPath = Astro.url.pathname;
+const isBebidasPage = currentPage === "bebidas" || currentPath === "/bebidas";
+const navHref = (href: string) =>
+  isBebidasPage && href === "/#bebidas" ? "/bebidas" : href;
 const isActive = (href: string) =>
-  href === currentPath || (currentPath === "/" && href === "/#inicio");
-const currentValue = (href: string) => (href === currentPath ? "page" : "location");
+  href === currentPath ||
+  (currentPath === "/" && href === "/#inicio") ||
+  (isBebidasPage && href === "/#bebidas");
+const currentValue = (href: string) =>
+  href === currentPath || (isBebidasPage && href === "/#bebidas")
+    ? "page"
+    : "location";
 
 const linkClass =
   "inline-flex min-h-11 items-center font-label text-label-lg pb-gutter-xs text-on-surface-variant transition-colors duration-state-change hover:text-rojo-vino aria-[current=page]:text-rojo-vino aria-[current=location]:text-rojo-vino";
@@ -29,7 +42,7 @@ const linkClass =
       {
         site.navigation.map((item) => (
           <a
-            href={item.href}
+            href={navHref(item.href)}
             data-nav-link
             aria-current={isActive(item.href) ? currentValue(item.href) : undefined}
             class={linkClass}
@@ -57,7 +70,7 @@ const linkClass =
             site.navigation.map((item) => (
               <li>
                 <a
-                  href={item.href}
+                  href={navHref(item.href)}
                   data-nav-link
                   aria-current={isActive(item.href) ? currentValue(item.href) : undefined}
                   class={linkClass}

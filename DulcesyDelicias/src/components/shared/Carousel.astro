@@ -1,0 +1,202 @@
+---
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+const trackId = `${id}-track`;
+---
+
+<div data-carousel class="carousel-viewport">
+  <button
+    type="button"
+    data-carousel-arrow="previous"
+    aria-label={`Desplazar el carrusel de ${label} hacia la izquierda`}
+    aria-controls={trackId}
+    disabled
+    class="carousel-arrow carousel-arrow-previous shadow-md"
+  >
+    <Icon name="arrow-forward" size="text-title-md" class="-rotate-180" />
+  </button>
+
+  <div
+    id={trackId}
+    data-carousel-track
+    role="region"
+    aria-label={`Carrusel de ${label}`}
+    tabindex="0"
+    class="carousel-track"
+  >
+    <slot />
+  </div>
+
+  <button
+    type="button"
+    data-carousel-arrow="next"
+    aria-label={`Desplazar el carrusel de ${label} hacia la derecha`}
+    aria-controls={trackId}
+    class="carousel-arrow carousel-arrow-next shadow-md"
+  >
+    <Icon name="arrow-forward" size="text-title-md" />
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
+    const previous = carousel.querySelector<HTMLButtonElement>(
+      '[data-carousel-arrow="previous"]'
+    );
+    const next = carousel.querySelector<HTMLButtonElement>(
+      '[data-carousel-arrow="next"]'
+    );
+    const firstSlide = track?.querySelector<HTMLElement>(
+      "[data-carousel-slide]"
+    );
+
+    if (!track || !previous || !next || !firstSlide) return;
+
+    const update = () => {
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled =
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+
+      const arrowTop =
+        firstSlide.offsetTop +
+        firstSlide.offsetHeight / 2 -
+        previous.offsetHeight / 2;
+
+      previous.style.top = `${arrowTop}px`;
+      next.style.top = `${arrowTop}px`;
+    };
+
+    const scrollByCard = (direction: -1 | 1) => {
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      const distance =
+        firstSlide.getBoundingClientRect().width + gap;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        track.scrollLeft += distance * direction;
+      } else {
+        track.scrollBy({ left: distance * direction, behavior: "smooth" });
+      }
+    };
+
+    previous.addEventListener("click", () => scrollByCard(-1));
+    next.addEventListener("click", () => scrollByCard(1));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>
+
+<style>
+  .carousel-viewport {
+    position: relative;
+  }
+
+  .carousel-track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--spacing-gutter-lg);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-gutter-sm);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--spacing-gutter-lg);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  :global([data-carousel-slide]) {
+    display: flex;
+    flex: 0 0 82%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  :global([data-carousel-slide] > *) {
+    width: 100%;
+  }
+
+  .carousel-arrow {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 9999px;
+    background: var(--color-surface);
+    color: var(--color-rojo-vino);
+    cursor: pointer;
+    transition:
+      opacity var(--transition-duration-state-change) ease-out,
+      background-color var(--transition-duration-state-change) ease-out;
+  }
+
+  .carousel-arrow:hover:not(:disabled) {
+    background: var(--color-surface-warm);
+  }
+
+  .carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .carousel-arrow:focus-visible {
+    outline: 2px solid var(--color-rojo-vino);
+    outline-offset: 3px;
+  }
+
+  .carousel-arrow-previous {
+    left: 0;
+  }
+
+  .carousel-arrow-next {
+    right: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .carousel-track {
+      padding-inline: 56px;
+      scroll-padding-inline: 56px;
+    }
+
+    :global([data-carousel-slide]) {
+      flex-basis: calc((100% - var(--spacing-gutter-lg)) / 2.15);
+    }
+
+    .carousel-arrow {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    :global([data-carousel-slide]) {
+      flex-basis: calc((100% - 72px) / 4);
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      scroll-behavior: auto;
+    }
+
+    .carousel-arrow {
+      transition: none;
+    }
+  }
+</style>

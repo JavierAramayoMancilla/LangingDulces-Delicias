@@ -1,0 +1,48 @@
+---
+import Button from "../../../components/ui/Button.astro";
+import SectionHeader from "../../../components/shared/SectionHeader.astro";
+import DrinkCategorySection from "./DrinkCategorySection.astro";
+import { drinkCategories } from "../drinksContent";
+---
+
+<section class="scroll-mt-20">
+  <div class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-lg pt-section pb-gutter-lg md:px-gutter-xl">
+    <div data-reveal>
+      <SectionHeader
+        eyebrow="Catálogo"
+        title="Nuestra barra"
+        description="Explora cafés, frappés, jugos naturales y batidos o licuados de frutas."
+      >
+        <nav
+          slot="actions"
+          aria-label="Categorías de bebidas"
+          class="flex flex-wrap gap-gutter-sm"
+        >
+          {
+            drinkCategories.map((category) => (
+              <Button
+                href={`#${category.id}`}
+                variant="secondary"
+                icon="arrow-forward"
+                iconPosition="end"
+              >
+                {category.title}
+              </Button>
+            ))
+          }
+        </nav>
+      </SectionHeader>
+    </div>
+
+    <p
+      data-reveal
+      style="--reveal-delay: 80ms"
+      class="font-body text-body-sm text-on-surface-variant"
+    >
+      Productos, descripciones, imágenes y precios de muestra para visualizar
+      los carruseles; confirmar antes de publicar.
+    </p>
+  </div>
+
+  {drinkCategories.map((category) => <DrinkCategorySection category={category} />)}
+</section>

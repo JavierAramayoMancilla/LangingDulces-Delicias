@@ -1,13 +1,21 @@
 ---
+import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import Badge from "../ui/Badge.astro";
+import Button from "../ui/Button.astro";
 
 interface Props {
   image: ImageMetadata;
   title: string;
-  description: string;
+  description?: string;
   alt: string;
   aspect?: "square" | "wide";
   surface?: "warm" | "surface";
+  badge?: string;
+  badgeVariant?: "celeste" | "rosa";
+  price?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
 }
 
 const {
@@ -17,28 +25,75 @@ const {
   alt,
   aspect = "wide",
   surface = "surface",
+  badge,
+  badgeVariant = "rosa",
+  price,
+  ctaHref,
+  ctaLabel = "Pedir",
 } = Astro.props;
 ---
 
 <article
-  class={`group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant/40 shadow-sm transition-transform duration-state-change hover:-translate-y-1 hover:shadow-md ${
+  class={`group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant/40 shadow-sm transition-transform duration-state-change hover:shadow-md motion-safe:hover:-translate-y-1 ${
     surface === "warm" ? "bg-surface-warm/60" : "bg-surface"
   }`}
 >
-  <div class={`overflow-hidden bg-surface-warm ${aspect === "square" ? "aspect-square" : "aspect-[4/3]"}`}>
-    <img
-      src={image.src}
+  <div
+    class={`overflow-hidden bg-surface-warm ${aspect === "square" ? "aspect-square" : "aspect-[4/3]"}`}
+  >
+    <Image
+      src={image}
       alt={alt}
-      width={image.width}
-      height={image.height}
       loading="lazy"
-      class="h-full w-full object-cover transition-transform duration-image-hover group-hover:scale-105"
+      class="h-full w-full object-cover transition-transform duration-image-hover motion-safe:group-hover:scale-105"
     />
   </div>
   <div class="flex flex-1 flex-col gap-gutter-xs p-gutter-lg">
-    <h3 class="font-title text-title-lg text-rojo-vino">{title}</h3>
-    <p class="font-body text-body-md text-on-surface-variant text-pretty">
-      {description}
-    </p>
+    {
+      badge && (
+        <Badge variant={badgeVariant} static class="self-start text-label-sm">
+          {badge}
+        </Badge>
+      )
+    }
+    {
+      price ? (
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-title text-title-lg text-rojo-vino">{title}</h3>
+            {description && (
+              <p class="mt-gutter-xs font-body text-body-md text-on-surface-variant text-pretty">
+                {description}
+              </p>
+            )}
+          </div>
+          <span class="shrink-0 font-label text-title-md text-rojo-vino">
+            {price}
+          </span>
+        </div>
+      ) : (
+        <>
+          <h3 class="font-title text-title-lg text-rojo-vino">{title}</h3>
+          {description && (
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              {description}
+            </p>
+          )}
+        </>
+      )
+    }
+    {ctaHref && (
+      <div class="mt-auto pt-gutter-sm">
+        <Button
+          href={ctaHref}
+          icon="chat"
+          iconPosition="end"
+          external
+          class="self-start"
+        >
+          {ctaLabel}
+        </Button>
+      </div>
+    )}
   </div>
 </article>

@@ -1,7 +1,18 @@
 ---
+import DrinksCatalog from "./components/DrinksCatalog.astro";
+import DrinksHero from "./components/DrinksHero.astro";
+import SweetPairing from "./components/SweetPairing.astro";
 ---
 
-<section>
-  <h1>Bebidas</h1>
-  <p>Explora nuestras categorías de productos.</p>
-</section>
+<div class="drinks-page">
+  <DrinksHero />
+  <DrinksCatalog />
+  <SweetPairing />
+</div>
+
+<style>
+  .drinks-page {
+    --reveal-duration: 500ms;
+    --reveal-distance: 8px;
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import Carousel from "../../../components/shared/Carousel.astro";
+import type { DrinkCategory } from "../drinksContent";
+import DrinkProductCard from "./DrinkProductCard.astro";
+
+interface Props {
+  category: DrinkCategory;
+}
+
+const { category } = Astro.props;
+const gridId = `${category.id}-grid`;
+const headingId = `${category.id}-heading`;
+---
+
+<section
+  id={category.id}
+  data-drink-category
+  aria-labelledby={headingId}
+  class={`scroll-mt-24 py-section ${
+    category.background === "warm" ? "bg-surface-warm" : "bg-surface"
+  }`}
+>
+  <div class="mx-auto flex max-w-7xl flex-col gap-gutter-lg px-gutter-lg md:px-gutter-xl">
+    <div
+      data-reveal
+      class="flex flex-wrap items-end justify-between gap-gutter-md"
+    >
+      <div>
+        <h2
+          id={headingId}
+          class="font-headline text-display-md-mobile text-rojo-vino md:text-display-md"
+        >
+          {category.title}
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant">
+          {category.description}
+        </p>
+      </div>
+      <button
+        type="button"
+        data-view-toggle
+        aria-controls={gridId}
+        aria-expanded="false"
+        class="inline-flex min-h-11 items-center justify-center rounded-full border border-rojo-vino bg-surface px-gutter-lg font-label text-label-lg text-rojo-vino transition-colors duration-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rojo-vino"
+      >
+        Ver todos
+      </button>
+    </div>
+
+    <Carousel id={category.id} label={category.title}>
+      {
+        category.products.map((drink, index) => (
+          <div
+            data-carousel-slide
+            data-reveal
+            style={`--reveal-delay: ${index * 80}ms`}
+          >
+            <DrinkProductCard
+              drink={drink}
+              categoryTitle={category.title}
+              badgeVariant={category.badgeVariant}
+            />
+          </div>
+        ))
+      }
+    </Carousel>
+
+    <div
+      id={gridId}
+      data-category-grid
+      class="drink-grid grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4"
+      hidden
+    >
+      {
+        category.products.map((drink, index) => (
+          <div
+            data-reveal
+            style={`--reveal-delay: ${index * 80}ms`}
+            class="h-full"
+          >
+            <DrinkProductCard
+              drink={drink}
+              categoryTitle={category.title}
+              badgeVariant={category.badgeVariant}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-drink-category]")
+    .forEach((section) => {
+      const carousel = section.querySelector<HTMLElement>("[data-carousel]");
+      const toggle = section.querySelector<HTMLButtonElement>("[data-view-toggle]");
+      const grid = section.querySelector<HTMLElement>("[data-category-grid]");
+
+      if (!carousel || !toggle || !grid) return;
+
+      toggle.addEventListener("click", () => {
+        const showGrid = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(showGrid));
+        toggle.textContent = showGrid ? "Ver carrusel" : "Ver todos";
+        carousel.hidden = showGrid;
+        grid.hidden = !showGrid;
+      });
+    });
+</script>
+
+<style>
+  .drink-grid[hidden] {
+    display: none;
+  }
+</style>

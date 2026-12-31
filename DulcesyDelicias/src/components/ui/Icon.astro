@@ -55,5 +55,6 @@ const paths: Record<IconName, string> = {
   stroke-linejoin="round"
   aria-hidden="true"
   class={`inline-block h-[1em] w-[1em] shrink-0 ${size} ${className}`}
-  set:html={paths[name]}
-/>
+>
+  <path d={paths[name]} />
+</svg>

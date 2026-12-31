@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import Badge from "../../../components/ui/Badge.astro";
+import Button from "../../../components/ui/Button.astro";
+import Icon from "../../../components/ui/Icon.astro";
+import { hero } from "../drinksContent";
+---
+
+<section id="portada" class="bg-surface-warm">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-lg py-section-sm md:px-gutter-xl lg:grid-cols-12"
+  >
+    <div
+      data-reveal
+      class="flex flex-col items-start gap-gutter-lg lg:col-span-6"
+    >
+      <Badge variant="celeste" icon="cafe" static>{hero.badge}</Badge>
+      <h1
+        class="font-display text-display-lg-mobile text-balance text-rojo-vino md:text-display-lg"
+      >
+        {hero.titleStart} <em class="italic">{hero.titleEmphasis}</em>
+      </h1>
+      <p class="font-body text-body-lg text-pretty text-on-surface-variant">
+        {hero.description}
+      </p>
+      <Button
+        href="#carta-bebidas"
+        variant="primary"
+        icon="arrow-down"
+        iconPosition="end"
+      >
+        Ver la carta
+      </Button>
+    </div>
+
+    <div
+      data-reveal
+      style="--reveal-delay: 80ms"
+      class="lg:col-span-6"
+    >
+      <div class="rounded-xl bg-rosa-suave/30 p-gutter-md">
+        <div class="group relative">
+          <div class="aspect-[4/3] overflow-hidden rounded-xl bg-surface shadow-md">
+            <Image
+              src={hero.image}
+              alt={hero.imageAlt}
+              class="h-full w-full object-cover transition-transform duration-image-hover motion-safe:group-hover:scale-105"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            class="animate-float-gentle absolute -bottom-4 -left-4 flex h-16 w-16 items-center justify-center rounded-full border border-outline-variant/50 bg-surface text-rojo-vino shadow-md"
+          >
+            <Icon name="cafe" size="text-title-lg" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

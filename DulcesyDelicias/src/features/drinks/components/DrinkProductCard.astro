@@ -1,0 +1,24 @@
+---
+import ProductCard from "../../../components/shared/ProductCard.astro";
+import type { Drink } from "../drinksContent";
+
+interface Props {
+  drink: Drink;
+  categoryTitle: string;
+  badgeVariant: "rosa" | "celeste";
+}
+
+const { drink, categoryTitle, badgeVariant } = Astro.props;
+---
+
+<ProductCard
+  image={drink.image}
+  title={drink.name}
+  description={drink.description}
+  alt={drink.alt}
+  aspect="square"
+  surface="warm"
+  badge={`Ejemplo · ${categoryTitle}`}
+  badgeVariant={badgeVariant}
+  price={drink.price}
+/>

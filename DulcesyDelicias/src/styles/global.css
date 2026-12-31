@@ -118,12 +118,15 @@
 /* Las revelaciones solo se animan cuando el observer confirma visibilidad;
    sin JS o si el observer no se ejecuta, el contenido permanece visible. */
 @keyframes cardReveal {
-  from { opacity: 0; transform: translateY(16px); }
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance, 16px));
+  }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .reveal-enabled [data-reveal].is-visible {
-  animation: cardReveal var(--transition-duration-surface-enter) ease-out var(--reveal-delay, 0ms) both;
+  animation: cardReveal var(--reveal-duration, var(--transition-duration-surface-enter)) ease-out var(--reveal-delay, 0ms) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

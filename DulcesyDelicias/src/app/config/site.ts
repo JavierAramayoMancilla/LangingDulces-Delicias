@@ -15,7 +15,7 @@ export const site = {
   contact: {
     whatsappNumber: "525548219073",
     whatsappDisplay: "+52 55 4821 9073",
-    whatsappLabel: "Datos de prueba",
+    whatsappLabel: "",
     hours: ["Mañana: 8:00 a 12:00", "Tarde: 16:00 a 22:30"],
     address: "Calle Azucena 128, Zona Centro",
   },
